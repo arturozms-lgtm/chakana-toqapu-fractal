@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chakana — Geometría Sagrada Andina · Prototipo de fichas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="chakana-mark" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="eyebrow">Toqapu Qellqa · Geometría Sagrada Andina</p>
+    <h1>Chakana</h1>
+    <p class="lede">Un juego de armar módulos y mandalas andinos emparejando fichas
+      proporcionales por sus dualidades de color. Compartir, no competir.</p>
+    <p class="lede-sub">Prototipo visual de fichas — la base geométrica del juego.</p>
+    <p><a class="cta" href="tablero.html">Abrir el tablero de juego →</a>
+       <a class="cta cta--sec" href="toqapu.html">Juego Toqapu Fractal →</a></p>
+  </header>
+
+  <main>
+    <!-- Proporciones -->
+    <section class="bloque">
+      <div class="bloque-head">
+        <h2>La escalera proporcional</h2>
+        <p>El sistema andino crece desde la Unidad por medio de su diagonal: 1 → √2 → 2 → 2√2 → 4…</p>
+      </div>
+      <div id="proporciones" class="proporciones"></div>
+    </section>
+
+    <!-- Selector de gama -->
+    <section class="bloque">
+      <div class="bloque-head">
+        <h2>Las cuatro gamas · Tawantinsuyu</h2>
+        <p id="gama-glosa">Cada gama es una región. Elige una para ver sus fichas.</p>
+      </div>
+      <div id="gama-selector" class="gama-selector"></div>
+    </section>
+
+    <!-- Unidades -->
+    <section class="bloque">
+      <div class="bloque-head">
+        <h2>Las unidades</h2>
+        <p>Formas base derivadas del cuadrado y su diagonal.</p>
+      </div>
+      <div id="unidades" class="grid-piezas"></div>
+    </section>
+
+    <!-- Dualidades -->
+    <section class="bloque">
+      <div class="bloque-head">
+        <h2>Las dualidades de color</h2>
+        <p>Con qué reglas se emparejan las fichas — el corazón del juego.</p>
+      </div>
+      <div id="dualidades" class="grid-piezas"></div>
+    </section>
+
+    <!-- Supermódulo -->
+    <section class="bloque">
+      <div class="bloque-head">
+        <h2>Del módulo al supermódulo</h2>
+        <p>Cuatro fichas + las simetrías del cuadrado (refleja, inversa, giro) generan el mandala.</p>
+      </div>
+      <div id="supermodulo" class="grid-piezas"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Chakana · basado en el <em>Cuaderno de Toqapus</em> de Zadir Milla Euribe</p>
+    <p class="pie-sub">Prototipo de fichas — siguiente paso: el tablero interactivo de arrastre.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tablero — Chakana · Geometría Sagrada Andina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="board.css" />
+</head>
+<body class="tb-body">
+
+  <header class="tb-top">
+    <a href="index.html" class="tb-back">← Fichas</a>
+    <h1 class="tb-title">Tablero Chakana</h1>
+    <div class="tb-tools">
+      <button id="btn-semilla" class="tb-btn tb-btn--oro">Semilla de mandala</button>
+      <button id="btn-export" class="tb-btn">Exportar SVG</button>
+      <button id="btn-limpiar" class="tb-btn tb-btn--rojo">Limpiar</button>
+    </div>
+  </header>
+
+  <div class="tb-layout">
+    <aside id="panel" class="tb-panel">
+      <h2>Gama</h2>
+      <div id="chips-gama" class="chips"></div>
+      <h2>Dualidad</h2>
+      <div id="chips-dual" class="chips"></div>
+      <h2>Tamaño <span class="h2-sub">(escalera √2)</span></h2>
+      <div id="chips-k" class="chips"></div>
+      <h2>Fichas</h2>
+      <div id="tray" class="tray"></div>
+      <p class="hint">Toca una ficha para ponerla en el tablero y arrástrala.
+        Teclas: <kbd>R</kbd> girar 45° · <kbd>F</kbd> reflejar · <kbd>C</kbd> invertir color ·
+        <kbd>+</kbd>/<kbd>−</kbd> tamaño · <kbd>D</kbd> duplicar · flechas mover.</p>
+    </aside>
+
+    <main id="board" class="tb-board" aria-label="Tablero de composición"></main>
+  </div>
+
+  <div id="acciones" class="acciones" role="toolbar" aria-label="Acciones de la ficha seleccionada">
+    <button data-act="girar">Girar 45°</button>
+    <button data-act="reflejar">Reflejar</button>
+    <button data-act="alterno">Invertir color</button>
+    <button data-act="crecer">Crecer ×√2</button>
+    <button data-act="reducir">Reducir ÷√2</button>
+    <button data-act="frente">Al frente</button>
+    <button data-act="fondo">Al fondo</button>
+    <button data-act="duplicar">Duplicar</button>
+    <button data-act="borrar" class="acc-borrar">Borrar</button>
+  </div>
+
+  <script type="module" src="js/board.js"></script>
+</body>
+</html>

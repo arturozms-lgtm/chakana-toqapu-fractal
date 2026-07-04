@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Toqapu Fractal — Patrones Modulares Andinos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="toqapu.css" />
+</head>
+<body>
+
+  <!-- Cabecera (como el PDF: azul marino, título cian, logo chakana) -->
+  <header class="tq-head">
+    <svg class="tq-logo" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M33 0H66V16H83V33H100V66H83V83H66V100H33V83H16V66H0V33H16V16H33Z" fill="#8E3585"/>
+      <path d="M41 8H58V24H75V41H91V58H75V75H58V91H41V75H24V58H8V41H24V24H41Z" fill="#C2185B" opacity=".8"/>
+      <rect x="38" y="38" width="24" height="24" fill="#17677C"/>
+    </svg>
+    <div class="tq-titulo">
+      <h1>TOQAPU <span>FRACTAL</span></h1>
+      <p>PATRONES MODULARES ANDINOS</p>
+    </div>
+    <a class="tq-volver" href="index.html">← Chakana</a>
+  </header>
+
+  <!-- Barra de menús (las 7 columnas del PDF) -->
+  <nav class="tq-menu" aria-label="Menú Toqapu">
+    <div class="col">
+      <h2 class="c-cyan">Toqapu</h2>
+      <button class="mi" data-toqapu="simbolismo">Simbolismo</button>
+      <button class="mi" data-toqapu="modulos">Módulos</button>
+      <button class="mi" data-toqapu="composicion">Composición</button>
+    </div>
+    <div class="col">
+      <h2 class="c-cyan">Archivo</h2>
+      <button class="mi" data-archivo="abrir">Abrir</button>
+      <button class="mi" data-archivo="guardar">Guardar</button>
+      <button class="mi" data-archivo="publicar">Publicar</button>
+      <button class="mi" data-archivo="exportar">Exportar</button>
+    </div>
+    <div class="col">
+      <h2 class="c-verde">Opciones</h2>
+      <button class="mi" data-opcion="muestras">Muestras</button>
+      <button class="mi" data-opcion="diseno">Diseño</button>
+      <button class="mi" data-opcion="juego">Juego</button>
+      <button class="mi" data-opcion="limpiar">Limpiar</button>
+    </div>
+    <div class="col">
+      <h2 class="c-verde">Patrones</h2>
+      <div id="menu-patrones"></div>
+    </div>
+    <div class="col">
+      <h2 class="c-verde">Mallas</h2>
+      <div id="menu-mallas"></div>
+    </div>
+    <div class="col">
+      <h2 class="c-verde">Simetrías modulares</h2>
+      <button class="mi" data-sim="refleja">Refleja <em>derecha-izquierda</em></button>
+      <button class="mi" data-sim="inversa">Inversa <em>arriba-abajo</em></button>
+      <button class="mi" data-sim="rotar">Rotar <em>derecha</em></button>
+      <button class="mi" data-sim="repetir">Repetir <em>módulo 2×2</em></button>
+      <button class="mi" data-sim="agrupar">Agrupar <em>mandala</em></button>
+      <button class="mi" data-sim="desagrupar">Desagrupar</button>
+    </div>
+    <div class="col">
+      <h2 class="c-verde">Gamas de color</h2>
+      <div id="menu-gamas"></div>
+    </div>
+  </nav>
+
+  <!-- Mesa de trabajo -->
+  <main class="tq-mesa">
+    <aside class="tq-lado">
+      <h3>Fichas <button class="mi mi--chico" data-accion="girar">Girar</button>
+        <button class="mi mi--chico" data-accion="reflejar">Reflejar</button></h3>
+      <div id="tray-fichas" class="tray-fichas"></div>
+      <div id="tray-colores" class="tray-colores"></div>
+      <p class="ayuda">Toca la malla para estampar. Tocar de nuevo la misma celda la gira.
+        Clic derecho borra. <kbd>R</kbd> gira el sello · <kbd>F</kbd> lo refleja.</p>
+
+      <section id="juego-panel" class="juego" hidden>
+        <h3>Juego · reproduce la muestra</h3>
+        <div id="juego-target" class="malla malla--mini"></div>
+        <div class="juego-score">
+          <div id="juego-barra" class="barra"><i></i></div>
+          <strong id="juego-pct">0%</strong>
+        </div>
+        <p id="juego-msg" class="juego-msg"></p>
+      </section>
+    </aside>
+
+    <section class="tq-centro">
+      <div id="malla" class="malla" aria-label="Malla Toqapu"></div>
+      <div id="franja" class="franja" aria-label="Pintar malla"></div>
+    </section>
+  </main>
+
+  <!-- Modal Toqapu: Simbolismo / Módulos / Composición -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-caja">
+      <button class="modal-x" data-cerrar aria-label="Cerrar">✕</button>
+      <div class="modal-sec" data-sec="simbolismo">
+        <h2>Simbolismo Toqapu</h2>
+        <p>El <strong>Toqapu Qellqa</strong> es el código simbólico geométrico del diseño milenario
+        de los pueblos de los Andes. Ordena el cosmos en Tres Mundos — <em>Hanan Pacha</em>,
+        <em>Kay Pacha</em> y <em>Ucku Pacha</em> — y se basa en el principio integrador del
+        <strong>Yanantin</strong> (paridad complementaria) y del <strong>Ayni</strong>
+        (reciprocidad), expresados en los pares opuestos <strong>Cuadrado y Diagonal</strong>,
+        <strong>Escalera y Espiral</strong>.</p>
+      </div>
+      <div class="modal-sec" data-sec="modulos" hidden>
+        <h2>Módulos Toqapu</h2>
+        <p>El símbolo <strong>Escalonado-Espiral</strong> expresa el espacio escalar y el tiempo
+        cíclico de la noción fractal de <em>Pacha</em>: el todo reflejado en la parte y la parte
+        en el todo. Cada signo Toqapu contiene las estructuras modulares que lo generan y es
+        generador de patrones fractales proporcionales.</p>
+      </div>
+      <div class="modal-sec" data-sec="composicion" hidden>
+        <h2>Composición Toqapu</h2>
+        <p>Principios o <strong>teqse</strong>: <strong>Pacha</strong> (unidades incluidas:
+        módulo → supermódulo → hipermódulo), <strong>Masintin</strong> (repetición),
+        <strong>Yanantin</strong> (dualidad Hanan-Urin), <strong>Tawantin</strong> (doble
+        dualidad: simetrías refleja, inversa y alterna; gamas claro-oscuro y cálido-frío),
+        <strong>Chakana</strong> (cruz escalonada concéntrica) y <strong>Q'isa</strong>
+        (gradiente lumínico-cromático).</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/toqapu.js"></script>
+</body>
+</html>

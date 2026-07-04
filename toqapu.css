@@ -1,0 +1,223 @@
+/* TOQAPU FRACTAL — estética del PDF: cabecera azul marino, título cian, mesa turquesa */
+
+:root {
+  --navy1: #06174A;
+  --navy2: #0C2C7A;
+  --cyan: #6FEDF2;
+  --verde: #7CE84A;
+  --teal1: #2E7E8C;
+  --teal2: #17505E;
+  --acero: #3F6E9E;
+  --crema: #F4E7C6;
+  --linea: #1D4E8C;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Nunito", system-ui, sans-serif;
+  color: #EAF4F6;
+  background: linear-gradient(180deg, var(--teal1) 0%, var(--teal2) 100%) fixed;
+  min-height: 100dvh;
+}
+h1, h2, h3 { font-family: "Fredoka", sans-serif; }
+button { cursor: pointer; font-family: inherit; }
+
+/* ---------- cabecera ---------- */
+.tq-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: linear-gradient(180deg, var(--navy1), var(--navy2));
+  border-bottom: 3px solid #1546C9;
+}
+.tq-logo { width: 52px; height: 52px; flex: 0 0 auto; }
+.tq-titulo { flex: 1; }
+.tq-titulo h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  letter-spacing: .06em;
+  color: var(--cyan);
+}
+.tq-titulo h1 span { color: #CFF8FA; }
+.tq-titulo p {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(.62rem, 1.8vw, .82rem);
+  letter-spacing: .1em;
+  color: #fff;
+}
+.tq-volver { color: #9FB8E8; text-decoration: none; font-size: .85rem; padding: 8px 10px; border-radius: 8px; }
+.tq-volver:hover { color: #fff; background: #ffffff12; }
+
+/* ---------- menú de 7 columnas (como el PDF) ---------- */
+.tq-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  padding: 12px 20px 14px;
+  background: linear-gradient(180deg, var(--navy2), #0A2464);
+  border-bottom: 4px solid #1565D8;
+}
+.col { min-width: 108px; }
+.col h2 {
+  font-size: .8rem;
+  margin: 4px 0 4px;
+  letter-spacing: .02em;
+}
+.c-cyan { color: var(--cyan); }
+.c-verde { color: var(--verde); }
+.mi {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 6px;
+  line-height: 1.35;
+}
+.mi em { font-weight: 400; font-style: italic; color: #B9CBEE; font-size: .72rem; }
+.mi:hover { background: #ffffff16; }
+.mi.on { color: var(--cyan); background: #6fedf21c; }
+.mi:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.mi--chico { display: inline-block; width: auto; font-size: .7rem; border: 1px solid #ffffff33; margin-left: 6px; padding: 2px 8px; }
+
+/* ---------- mesa ---------- */
+.tq-mesa {
+  display: flex;
+  gap: 18px;
+  padding: 18px 20px 30px;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.tq-lado {
+  width: 250px;
+  flex: 0 0 auto;
+  background: #0f3d49cc;
+  border: 1px solid #ffffff22;
+  border-radius: 14px;
+  padding: 14px;
+}
+.tq-lado h3 { margin: 4px 0 10px; font-size: .95rem; color: var(--crema); }
+.tray-fichas { display: flex; flex-wrap: wrap; gap: 8px; }
+.tq-ficha {
+  padding: 4px;
+  background: #ffffff10;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  line-height: 0;
+}
+.tq-ficha svg { border-radius: 6px; }
+.tq-ficha:hover { border-color: #ffffff55; }
+.tq-ficha.on { border-color: var(--cyan); }
+.tray-vacio { font-size: .78rem; color: #BFE0E6; }
+
+.tray-colores { margin-top: 12px; display: grid; gap: 6px; }
+.par { display: flex; align-items: center; gap: 5px; }
+.par span { font-size: .68rem; width: 44px; color: #BFE0E6; font-weight: 700; }
+.sw {
+  width: 26px; height: 26px;
+  border-radius: 7px;
+  border: 2px solid #ffffff2e;
+}
+.sw.on { border-color: var(--cyan); box-shadow: 0 0 0 2px #6fedf255; }
+
+.ayuda { font-size: .72rem; color: #BFE0E6; line-height: 1.55; margin-top: 12px; }
+.ayuda kbd { background: #ffffff1c; border-radius: 4px; padding: 0 5px; }
+
+/* ---------- malla ---------- */
+.tq-centro { flex: 1; min-width: 0; }
+.malla {
+  --n: 8;
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  width: min(100%, 640px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 3px solid #0b2a34;
+  box-shadow: 0 18px 50px rgba(0,0,0,.4);
+  touch-action: none;
+}
+.celda {
+  position: relative;
+  border: 1px solid #00000022;
+  overflow: hidden;
+}
+.celda:hover::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: #ffffff2a;
+  pointer-events: none;
+}
+.celda svg, .celda-color { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ---------- franja pintar malla ---------- */
+.franja {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  width: min(100%, 640px);
+  margin: 12px auto 0;
+  padding: 8px;
+  background: #0b2a34;
+  border-radius: 10px;
+}
+.fr {
+  width: 26px; height: 26px;
+  border: 2px solid #ffffff22;
+  border-radius: 5px;
+}
+.fr.on { border-color: var(--cyan); box-shadow: 0 0 0 2px #6fedf255; }
+.fr--borrar { background: #22404a; color: #fff; font-size: .7rem; line-height: 1; }
+
+/* ---------- modo juego ---------- */
+.juego { margin-top: 16px; border-top: 1px solid #ffffff22; padding-top: 12px; }
+.malla--mini { width: 100%; box-shadow: none; border-width: 2px; }
+.celda--mini { pointer-events: none; }
+.juego-score { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.barra { flex: 1; height: 10px; background: #ffffff1a; border-radius: 999px; overflow: hidden; }
+.barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--verde)); transition: width .3s; }
+.juego-msg { color: var(--verde); font-weight: 800; font-size: .85rem; min-height: 1.2em; margin: 8px 0 0; }
+
+/* ---------- modal ---------- */
+.modal[hidden], .juego[hidden] { display: none; }
+.modal {
+  position: fixed; inset: 0;
+  background: #041022c9;
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 20px;
+}
+.modal-caja {
+  position: relative;
+  max-width: 560px;
+  background: linear-gradient(180deg, #0C2C7A, #06174A);
+  border: 1px solid #2b5cc9;
+  border-radius: 16px;
+  padding: 26px 28px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6);
+}
+.modal-caja h2 { color: var(--cyan); margin: 0 0 10px; }
+.modal-caja p { line-height: 1.7; font-size: .92rem; }
+.modal-x {
+  position: absolute; top: 10px; right: 10px;
+  background: #ffffff14; color: #fff;
+  border: none; border-radius: 8px;
+  width: 32px; height: 32px;
+}
+
+/* ---------- móvil ---------- */
+@media (max-width: 860px) {
+  .tq-mesa { flex-direction: column; }
+  .tq-lado { width: 100%; }
+  .tq-menu { gap: 4px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .barra i { transition: none; } }

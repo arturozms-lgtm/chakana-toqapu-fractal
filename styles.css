@@ -1,0 +1,177 @@
+:root {
+  --fondo: #0C2340;
+  --kay: #12385F;
+  --panel: #0A1C33;
+  --linea: #1E4A73;
+  --crema: #F3E9D2;
+  --crema-tenue: #C9BCA0;
+  --oro: #E3B23C;
+  --radio: 18px;
+  --sombra: 0 10px 30px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--crema);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #163a63 0%, var(--fondo) 55%),
+    var(--fondo);
+  min-height: 100dvh;
+  line-height: 1.6;
+}
+
+h1, h2, .eyebrow, .gama-meta strong { font-family: "Fredoka", system-ui, sans-serif; }
+
+/* Marca chakana tenue de fondo */
+.chakana-mark {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .05;
+  background-image:
+    linear-gradient(var(--crema) 2px, transparent 2px),
+    linear-gradient(90deg, var(--crema) 2px, transparent 2px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 35%, #000 0%, transparent 60%);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  text-align: center;
+  padding: clamp(48px, 9vw, 110px) 24px 32px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.eyebrow {
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  font-size: .74rem;
+  color: var(--oro);
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+.hero h1 {
+  font-size: clamp(3rem, 11vw, 6rem);
+  margin: 0;
+  line-height: .95;
+  letter-spacing: -.01em;
+  background: linear-gradient(180deg, #fff 0%, var(--oro) 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lede { font-size: 1.12rem; color: var(--crema); margin: 20px auto 0; max-width: 54ch; }
+.lede-sub { color: var(--crema-tenue); font-size: .95rem; margin-top: 8px; }
+.cta {
+  display: inline-block;
+  margin-top: 22px;
+  font: 600 1.05rem "Fredoka", sans-serif;
+  color: var(--fondo);
+  background: linear-gradient(180deg, #F4DE93, var(--oro));
+  padding: 14px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(227,178,60,.3);
+  transition: transform .18s ease-out, box-shadow .18s;
+}
+.cta:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(227,178,60,.42); }
+.cta:focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; }
+.cta--sec {
+  background: linear-gradient(180deg, #6FEDF2, #2E9BB0);
+  box-shadow: 0 8px 24px rgba(47,155,176,.3);
+  margin-left: 10px;
+}
+.cta--sec:hover { box-shadow: 0 12px 30px rgba(47,155,176,.42); }
+
+/* ---------- Bloques ---------- */
+main { max-width: 1080px; margin: 0 auto; padding: 8px 24px 40px; }
+.bloque { margin: clamp(40px, 7vw, 72px) 0; }
+.bloque-head { margin-bottom: 26px; }
+.bloque-head h2 {
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  margin: 0 0 6px;
+}
+.bloque-head h2::before {
+  content: "";
+  display: inline-block;
+  width: 22px; height: 22px;
+  margin-right: 12px;
+  vertical-align: -3px;
+  background: var(--oro);
+  clip-path: polygon(40% 0,60% 0,60% 20%,80% 20%,80% 40%,100% 40%,100% 60%,80% 60%,80% 80%,60% 80%,60% 100%,40% 100%,40% 80%,20% 80%,20% 60%,0 60%,0 40%,20% 40%,20% 20%,40% 20%);
+}
+.bloque-head p { color: var(--crema-tenue); margin: 0; max-width: 62ch; }
+
+/* ---------- Proporciones ---------- */
+.proporciones {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 28px 24px;
+  background: var(--panel);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+}
+.prop { text-align: center; min-width: 84px; }
+.prop-sq { border-radius: 6px; margin: 0 auto 10px; box-shadow: var(--sombra); transition: transform .2s ease-out; }
+.prop:hover .prop-sq { transform: translateY(-4px); }
+.prop-n { font-family: "Fredoka"; font-size: 1.25rem; color: var(--oro); font-weight: 600; }
+.prop-g { font-size: .72rem; color: var(--crema-tenue); }
+.prop-arrow { align-self: center; color: var(--linea); font-size: 1.4rem; padding-bottom: 26px; }
+
+/* ---------- Selector de gama ---------- */
+.gama-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.gama-btn {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1.5px solid var(--linea);
+  border-radius: var(--radio);
+  color: var(--crema);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .2s, transform .2s, background .2s;
+}
+.gama-btn:hover { transform: translateY(-3px); border-color: var(--crema-tenue); }
+.gama-btn.is-active { border-color: var(--oro); background: #10305230; box-shadow: 0 0 0 3px #e3b23c33; }
+.gama-btn:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.gama-sw { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; width: 40px; height: 40px; border-radius: 8px; overflow: hidden; flex: 0 0 auto; }
+.gama-sw i { display: block; }
+.gama-meta strong { display: block; font-size: 1.05rem; }
+.gama-meta span { font-size: .78rem; color: var(--crema-tenue); }
+
+/* ---------- Grid de piezas ---------- */
+.grid-piezas { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 18px; }
+.pieza {
+  margin: 0;
+  padding: 18px 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  text-align: center;
+  transition: transform .2s ease-out, border-color .2s;
+}
+.pieza:hover { transform: translateY(-4px); border-color: var(--crema-tenue); }
+.pieza svg { display: block; margin: 0 auto 12px; border-radius: 8px; box-shadow: var(--sombra); }
+.pieza figcaption strong { display: block; font-size: .98rem; }
+.pieza figcaption span { font-size: .76rem; color: var(--crema-tenue); }
+.pieza--lg { padding-top: 16px; }
+
+/* ---------- Pie ---------- */
+.pie {
+  text-align: center;
+  padding: 40px 24px 60px;
+  color: var(--crema-tenue);
+  border-top: 1px solid var(--linea);
+  margin-top: 40px;
+}
+.pie em { color: var(--crema); }
+.pie-sub { font-size: .85rem; margin-top: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
