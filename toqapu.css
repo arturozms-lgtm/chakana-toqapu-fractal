@@ -131,31 +131,145 @@ button { cursor: pointer; font-family: inherit; }
 .ayuda { font-size: .72rem; color: #BFE0E6; line-height: 1.55; margin-top: 12px; }
 .ayuda kbd { background: #ffffff1c; border-radius: 4px; padding: 0 5px; }
 
-/* ---------- malla ---------- */
+/* ---------- malla (un solo SVG) ---------- */
 .tq-centro { flex: 1; min-width: 0; }
-.malla {
-  --n: 8;
-  display: grid;
-  grid-template-columns: repeat(var(--n), 1fr);
+.malla-marco {
+  position: relative;
   width: min(100%, 640px);
   aspect-ratio: 1;
   margin: 0 auto;
   border: 3px solid #0b2a34;
   box-shadow: 0 18px 50px rgba(0,0,0,.4);
   touch-action: none;
+  cursor: crosshair;
 }
-.celda {
-  position: relative;
-  border: 1px solid #00000022;
-  overflow: hidden;
+.malla, .sel-capa { position: absolute; inset: 0; }
+.malla svg, .sel-capa svg { display: block; width: 100%; height: 100%; }
+.sel-capa { pointer-events: none; }
+.malla-mini { width: 100%; border: 2px solid #0b2a34; }
+.malla-mini svg { display: block; width: 100%; height: auto; }
+
+/* ---------- toolbar ---------- */
+.tq-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: min(100%, 640px);
+  margin: 0 auto 10px;
 }
-.celda:hover::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: #ffffff2a;
-  pointer-events: none;
+.tb {
+  font: 700 .78rem "Nunito", sans-serif;
+  color: #EAF4F6;
+  background: #0b2a34;
+  border: 1.5px solid #ffffff26;
+  border-radius: 9px;
+  padding: 7px 12px;
+  min-height: 36px;
 }
-.celda svg, .celda-color { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tb:hover:not(:disabled) { border-color: var(--cyan); }
+.tb:disabled { opacity: .38; cursor: default; }
+.tb.on { border-color: var(--cyan); color: var(--cyan); background: #6fedf21a; }
+.tb--oro { border-color: #D8B45A; color: #F4E7C6; }
+.tb-sep { width: 1px; height: 22px; background: #ffffff2b; margin: 0 4px; }
+
+/* ---------- acciones de selección ---------- */
+.sel-acciones {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: min(100%, 640px);
+  margin: 0 auto 10px;
+  padding: 8px 10px;
+  background: #6fedf214;
+  border: 1px dashed var(--cyan);
+  border-radius: 10px;
+  font-size: .74rem;
+}
+.sel-acciones.is-on { display: flex; }
+.sel-acciones button {
+  font: 700 .74rem "Nunito", sans-serif;
+  color: var(--cyan);
+  background: transparent;
+  border: 1.5px solid #6fedf266;
+  border-radius: 8px;
+  padding: 5px 10px;
+  min-height: 32px;
+}
+.sel-acciones button:hover { background: #6fedf21f; }
+.sel-acciones em { color: #BFE0E6; margin-left: auto; font-style: normal; }
+#sel-conteo { color: var(--cyan); font-weight: 800; }
+
+/* ---------- galería ---------- */
+.modal-caja--ancha { max-width: 760px; width: 100%; max-height: 86dvh; overflow-y: auto; }
+.gal-h { color: var(--crema); font-size: .85rem; margin: 16px 0 8px; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+.gal-item { position: relative; }
+.gal-item > button, button.gal-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  background: #ffffff0e;
+  border: 2px solid #ffffff22;
+  border-radius: 12px;
+  padding: 8px;
+  color: #EAF4F6;
+  font: 700 .74rem "Nunito", sans-serif;
+  text-align: left;
+}
+.gal-item > button:hover, button.gal-item:hover { border-color: var(--cyan); }
+.gal-mini { width: 100%; aspect-ratio: 1; border-radius: 6px; overflow: hidden; }
+.gal-mini svg { display: block; width: 100%; height: 100%; }
+.gal-item em { font-size: .64rem; color: #9dc3cb; font-style: normal; }
+.gal-borrar {
+  position: absolute; top: 4px; right: 4px;
+  width: 24px; height: 24px;
+  background: #0b2a34; color: #ff9d8d;
+  border: 1px solid #ffffff33; border-radius: 6px;
+  font-size: .7rem;
+}
+.gal-vacio { font-size: .8rem; color: #BFE0E6; }
+
+/* ---------- editor de fichas ---------- */
+.ed-nota { font-size: .78rem; color: #BFE0E6; margin: 4px 0 12px; }
+.ed-cuerpo { display: flex; gap: 16px; flex-wrap: wrap; }
+.ed-grid {
+  --cn: 12;
+  display: grid;
+  grid-template-columns: repeat(var(--cn), 1fr);
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  border: 2px solid #0b2a34;
+}
+.ed-c { border: 1px solid #00000033; padding: 0; }
+.ed-lado { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+#editor-preview { border: 2px solid #0b2a34; border-radius: 8px; overflow: hidden; line-height: 0; }
+
+/* ---------- calibración ---------- */
+.cal-lista { display: grid; gap: 8px; margin: 8px 0 14px; }
+.cal-fila { display: flex; align-items: center; gap: 10px; font-size: .82rem; }
+.cal-fila input[type="color"] { width: 52px; height: 34px; border: none; background: none; padding: 0; cursor: pointer; }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 80px);
+  background: #06174A;
+  color: #EAF4F6;
+  border: 1px solid var(--cyan);
+  border-radius: 12px;
+  padding: 10px 18px;
+  font: 700 .82rem "Nunito", sans-serif;
+  box-shadow: 0 14px 40px rgba(0,0,0,.5);
+  transition: transform .25s ease-out;
+  z-index: 90;
+  max-width: 90vw;
+}
+.toast.is-on { transform: translate(-50%, 0); }
 
 /* ---------- franja pintar malla ---------- */
 .franja {

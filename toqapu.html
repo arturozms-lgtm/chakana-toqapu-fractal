@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Toqapu Fractal — Patrones Modulares Andinos</title>
+  <meta property="og:title" content="Toqapu Fractal — Patrones Modulares Andinos" />
+  <meta property="og:description" content="Diseña patrones textiles andinos con fichas Chavín, Nasca, Wari, Inka, Chankay y Moche. Simetrías, mallas y mandalas." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -11,7 +13,7 @@
 </head>
 <body>
 
-  <!-- Cabecera (como el PDF: azul marino, título cian, logo chakana) -->
+  <!-- Cabecera -->
   <header class="tq-head">
     <svg class="tq-logo" viewBox="0 0 100 100" aria-hidden="true">
       <path d="M33 0H66V16H83V33H100V66H83V83H66V100H33V83H16V66H0V33H16V16H33Z" fill="#8E3585"/>
@@ -25,7 +27,7 @@
     <a class="tq-volver" href="index.html">← Chakana</a>
   </header>
 
-  <!-- Barra de menús (las 7 columnas del PDF) -->
+  <!-- Barra de menús (7 columnas, como el PDF) -->
   <nav class="tq-menu" aria-label="Menú Toqapu">
     <div class="col">
       <h2 class="c-cyan">Toqapu</h2>
@@ -37,14 +39,17 @@
       <h2 class="c-cyan">Archivo</h2>
       <button class="mi" data-archivo="abrir">Abrir</button>
       <button class="mi" data-archivo="guardar">Guardar</button>
-      <button class="mi" data-archivo="publicar">Publicar</button>
-      <button class="mi" data-archivo="exportar">Exportar</button>
+      <button class="mi" data-archivo="compartir">Compartir enlace</button>
+      <button class="mi" data-archivo="publicar">Publicar PNG</button>
+      <button class="mi" data-archivo="exportar">Exportar SVG</button>
     </div>
     <div class="col">
       <h2 class="c-verde">Opciones</h2>
+      <button class="mi" data-accion="galeria">Galería</button>
       <button class="mi" data-opcion="muestras">Muestras</button>
       <button class="mi" data-opcion="diseno">Diseño</button>
       <button class="mi" data-opcion="juego">Juego</button>
+      <button class="mi" data-accion="editor">Editor de fichas</button>
       <button class="mi" data-opcion="limpiar">Limpiar</button>
     </div>
     <div class="col">
@@ -72,17 +77,18 @@
 
   <!-- Mesa de trabajo -->
   <main class="tq-mesa">
-    <aside class="tq-lado">
+    <aside id="panel" class="tq-lado">
       <h3>Fichas <button class="mi mi--chico" data-accion="girar">Girar</button>
         <button class="mi mi--chico" data-accion="reflejar">Reflejar</button></h3>
       <div id="tray-fichas" class="tray-fichas"></div>
       <div id="tray-colores" class="tray-colores"></div>
-      <p class="ayuda">Toca la malla para estampar. Tocar de nuevo la misma celda la gira.
-        Clic derecho borra. <kbd>R</kbd> gira el sello · <kbd>F</kbd> lo refleja.</p>
+      <p class="ayuda">Toca la malla para estampar; re-tocar gira. Clic derecho borra.
+        Arrastra para pintar en serie. <kbd>R</kbd> gira el sello · <kbd>F</kbd> refleja ·
+        <kbd>Ctrl</kbd><kbd>Z</kbd> deshace.</p>
 
       <section id="juego-panel" class="juego" hidden>
         <h3>Juego · reproduce la muestra</h3>
-        <div id="juego-target" class="malla malla--mini"></div>
+        <div id="juego-target" class="malla-mini"></div>
         <div class="juego-score">
           <div id="juego-barra" class="barra"><i></i></div>
           <strong id="juego-pct">0%</strong>
@@ -92,12 +98,37 @@
     </aside>
 
     <section class="tq-centro">
-      <div id="malla" class="malla" aria-label="Malla Toqapu"></div>
+      <div class="tq-toolbar" role="toolbar" aria-label="Herramientas">
+        <button id="btn-undo" class="tb" data-accion="undo" disabled>⟲ Deshacer</button>
+        <button id="btn-redo" class="tb" data-accion="redo" disabled>⟳ Rehacer</button>
+        <span class="tb-sep"></span>
+        <button id="btn-modo-est" class="tb" data-accion="modo-est">Estampar</button>
+        <button id="btn-modo-sel" class="tb" data-accion="modo-sel">Seleccionar</button>
+        <span class="tb-sep"></span>
+        <button class="tb" data-accion="galeria">Galería</button>
+        <button class="tb" data-accion="editor">Editor de fichas</button>
+      </div>
+
+      <div id="sel-acciones" class="sel-acciones">
+        <span id="sel-conteo"></span>
+        <button data-selop="todo">Todo</button>
+        <button data-selop="nada">Nada</button>
+        <button data-selop="reflejar">Reflejar</button>
+        <button data-selop="girar">Girar</button>
+        <button data-selop="duplicar">Duplicar</button>
+        <button data-selop="borrar">Borrar</button>
+        <em>Arrastra para seleccionar · arrastra desde dentro para mover</em>
+      </div>
+
+      <div class="malla-marco">
+        <div id="malla" class="malla"></div>
+        <div id="sel-capa" class="sel-capa" aria-hidden="true"></div>
+      </div>
       <div id="franja" class="franja" aria-label="Pintar malla"></div>
     </section>
   </main>
 
-  <!-- Modal Toqapu: Simbolismo / Módulos / Composición -->
+  <!-- Modal Toqapu -->
   <div id="modal" class="modal" hidden>
     <div class="modal-caja">
       <button class="modal-x" data-cerrar aria-label="Cerrar">✕</button>
@@ -122,12 +153,54 @@
         <p>Principios o <strong>teqse</strong>: <strong>Pacha</strong> (unidades incluidas:
         módulo → supermódulo → hipermódulo), <strong>Masintin</strong> (repetición),
         <strong>Yanantin</strong> (dualidad Hanan-Urin), <strong>Tawantin</strong> (doble
-        dualidad: simetrías refleja, inversa y alterna; gamas claro-oscuro y cálido-frío),
-        <strong>Chakana</strong> (cruz escalonada concéntrica) y <strong>Q'isa</strong>
+        dualidad), <strong>Chakana</strong> (cruz escalonada concéntrica) y <strong>Q'isa</strong>
         (gradiente lumínico-cromático).</p>
       </div>
     </div>
   </div>
+
+  <!-- Modal Galería -->
+  <div id="modal-galeria" class="modal" hidden>
+    <div class="modal-caja modal-caja--ancha">
+      <button class="modal-x" data-cerrar aria-label="Cerrar">✕</button>
+      <h2>Galería</h2>
+      <h3 class="gal-h">Patrones modulares</h3>
+      <div id="galeria-patrones" class="gal-grid"></div>
+      <h3 class="gal-h">Mis diseños guardados</h3>
+      <div id="galeria-disenos" class="gal-grid"></div>
+    </div>
+  </div>
+
+  <!-- Modal Editor de fichas -->
+  <div id="modal-editor" class="modal" hidden>
+    <div class="modal-caja">
+      <button class="modal-x" data-cerrar aria-label="Cerrar">✕</button>
+      <h2>Editor de fichas</h2>
+      <p class="ed-nota">Pinta la malla 12×12: toca una celda para alternar figura/fondo.</p>
+      <div class="ed-cuerpo">
+        <div id="editor-grid" class="ed-grid"></div>
+        <div class="ed-lado">
+          <div id="editor-preview"></div>
+          <button class="tb" data-accion="ed-cargar">Cargar ficha actual</button>
+          <button class="tb" data-accion="ed-limpiar">Limpiar</button>
+          <button class="tb tb--oro" data-accion="ed-guardar">Guardar en Mis fichas</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Calibración -->
+  <div id="modal-calibrar" class="modal" hidden>
+    <div class="modal-caja">
+      <button class="modal-x" data-cerrar aria-label="Cerrar">✕</button>
+      <h2>Calibrar colores de la gama</h2>
+      <p class="ed-nota">Ajusta cada color; el cambio se guarda y aplica a toda la app.</p>
+      <div id="calibrar-lista" class="cal-lista"></div>
+      <button class="tb" data-accion="cal-restaurar">Restaurar originales</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="js/toqapu.js"></script>
 </body>
