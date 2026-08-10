@@ -3,54 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tablero — Chakana · Geometría Sagrada Andina</title>
+  <title>Tablero Chakana — Geometría Sagrada Andina</title>
+  <meta property="og:title" content="Tablero Chakana — Geometría Sagrada Andina" />
+  <meta property="og:description" content="Arma mandalas andinos: arrastra fichas proporcionales, gíralas en 45° y multiplícalas con simetrías radiales." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="board.css" />
 </head>
 <body class="tb-body">
 
   <header class="tb-top">
-    <a href="index.html" class="tb-back">← Fichas</a>
+    <a href="index.html" class="tb-back" aria-label="Volver al inicio">←</a>
     <h1 class="tb-title">Tablero Chakana</h1>
-    <div class="tb-tools">
-      <button id="btn-semilla" class="tb-btn tb-btn--oro">Semilla de mandala</button>
-      <button id="btn-export" class="tb-btn">Exportar SVG</button>
-      <button id="btn-limpiar" class="tb-btn tb-btn--rojo">Limpiar</button>
+
+    <div class="tb-grupo">
+      <button id="btn-undo" class="tb-btn tb-icon" data-accion="undo" aria-label="Deshacer" title="Deshacer (Ctrl+Z)">⟲</button>
+      <button id="btn-redo" class="tb-btn tb-icon" data-accion="redo" aria-label="Rehacer" title="Rehacer (Ctrl+Shift+Z)">⟳</button>
+    </div>
+
+    <div class="tb-grupo tb-modo" role="group" aria-label="Modo de trabajo">
+      <button id="btn-colocar" class="tb-btn on" data-accion="colocar">Colocar</button>
+      <button id="btn-seleccionar" class="tb-btn" data-accion="seleccionar">Seleccionar</button>
+    </div>
+
+    <div class="tb-grupo">
+      <button class="tb-btn tb-btn--oro" data-accion="galeria">Galería</button>
+      <button class="tb-btn" data-accion="editor">Editor de fichas</button>
+    </div>
+
+    <div class="tb-grupo tb-grupo--fin">
+      <button class="tb-btn" data-accion="guardar">Guardar</button>
+      <button class="tb-btn" data-accion="compartir">Compartir</button>
+      <button class="tb-btn" data-accion="exportar">SVG</button>
+      <button class="tb-btn" data-accion="png">PNG</button>
+      <button class="tb-btn tb-btn--rojo" data-accion="limpiar">Limpiar</button>
     </div>
   </header>
 
   <div class="tb-layout">
     <aside id="panel" class="tb-panel">
-      <h2>Gama</h2>
-      <div id="chips-gama" class="chips"></div>
-      <h2>Dualidad</h2>
-      <div id="chips-dual" class="chips"></div>
-      <h2>Tamaño <span class="h2-sub">(escalera √2)</span></h2>
-      <div id="chips-k" class="chips"></div>
       <h2>Fichas</h2>
       <div id="tray" class="tray"></div>
-      <p class="hint">Toca una ficha para ponerla en el tablero y arrástrala.
-        Teclas: <kbd>R</kbd> girar 45° · <kbd>F</kbd> reflejar · <kbd>C</kbd> invertir color ·
-        <kbd>+</kbd>/<kbd>−</kbd> tamaño · <kbd>D</kbd> duplicar · flechas mover.</p>
+
+      <h2>Gama <span class="h2-sub">Tawantinsuyu</span></h2>
+      <div id="chips-gama" class="chips"></div>
+
+      <h2>Dualidad <span class="h2-sub">Yanantin</span></h2>
+      <div id="chips-dual" class="chips"></div>
+
+      <h2>Tamaño <span class="h2-sub">escalera √2</span></h2>
+      <div id="chips-k" class="chips"></div>
+
+      <h2>Malla modular</h2>
+      <div id="chips-malla" class="chips"></div>
+
+      <h2>Guías</h2>
+      <div id="chips-guias" class="chips"></div>
+
+      <p class="hint">Toca una ficha para colocarla. Arrástrala en el tablero.
+        <kbd>R</kbd> gira 45° · <kbd>F</kbd> refleja · <kbd>C</kbd> invierte color ·
+        <kbd>+</kbd>/<kbd>−</kbd> tamaño · <kbd>Ctrl</kbd><kbd>Z</kbd> deshace.
+        En modo <strong>Seleccionar</strong> arrastra un marco para elegir varias.</p>
     </aside>
 
-    <main id="board" class="tb-board" aria-label="Tablero de composición"></main>
+    <main class="tb-centro">
+      <div class="tb-simetrias" role="toolbar" aria-label="Simetrías modulares">
+        <span class="sim-tit">Simetrías</span>
+        <button class="sim" data-sim="espejoH">Espejo ↔</button>
+        <button class="sim" data-sim="espejoV">Espejo ↕</button>
+        <button class="sim" data-sim="giro90">Giro 90°</button>
+        <span class="sim-sep"></span>
+        <button class="sim sim--oro" data-sim="mandala4">Mandala ×4</button>
+        <button class="sim sim--oro" data-sim="mandala6">×6</button>
+        <button class="sim sim--oro" data-sim="mandala8">×8</button>
+        <button class="sim sim--oro" data-sim="mandala12">×12</button>
+        <span class="sim-sep"></span>
+        <button class="sim" data-sim="tramar">Tramar</button>
+        <span id="conteo-total" class="sim-conteo"></span>
+      </div>
+
+      <div class="board-marco">
+        <div id="board" class="tb-board" aria-label="Tablero de composición"></div>
+        <div id="guias" class="capa-guias" aria-hidden="true"></div>
+        <div id="marco" class="capa-marco" aria-hidden="true"></div>
+      </div>
+    </main>
   </div>
 
-  <div id="acciones" class="acciones" role="toolbar" aria-label="Acciones de la ficha seleccionada">
+  <div id="acciones" class="acciones" role="toolbar" aria-label="Acciones de la selección">
+    <span id="sel-conteo" class="sel-conteo"></span>
     <button data-act="girar">Girar 45°</button>
+    <button data-act="girarInv">↺</button>
     <button data-act="reflejar">Reflejar</button>
     <button data-act="alterno">Invertir color</button>
-    <button data-act="crecer">Crecer ×√2</button>
-    <button data-act="reducir">Reducir ÷√2</button>
+    <button data-act="recolorear">Recolorear</button>
+    <button data-act="crecer">×√2</button>
+    <button data-act="reducir">÷√2</button>
     <button data-act="frente">Al frente</button>
     <button data-act="fondo">Al fondo</button>
     <button data-act="duplicar">Duplicar</button>
+    <button data-act="nada">Nada</button>
     <button data-act="borrar" class="acc-borrar">Borrar</button>
   </div>
+
+  <!-- Galería -->
+  <div id="modal-galeria" class="modal" hidden>
+    <div class="modal-caja modal-caja--ancha">
+      <button class="modal-x" data-cerrar aria-label="Cerrar">✕</button>
+      <h2>Galería</h2>
+      <h3 class="gal-h">Patrones andinos</h3>
+      <div id="galeria-patrones" class="gal-grid"></div>
+      <h3 class="gal-h">Mis diseños</h3>
+      <div id="galeria-disenos" class="gal-grid"></div>
+    </div>
+  </div>
+
+  <!-- Editor de fichas -->
+  <div id="modal-editor" class="modal" hidden>
+    <div class="modal-caja">
+      <button class="modal-x" data-cerrar aria-label="Cerrar">✕</button>
+      <h2>Editor de fichas</h2>
+      <p class="ed-nota">Dibuja tu ficha en la matriz 12×12, como un telar. Toca una celda para alternarla.</p>
+      <div class="ed-cuerpo">
+        <div id="editor-grid" class="ed-grid"></div>
+        <div class="ed-lado">
+          <div id="editor-preview" class="ed-prev"></div>
+          <button id="ed-solo" class="tb-btn on" data-accion="ed-solo" aria-pressed="true">Fondo transparente</button>
+          <button class="tb-btn" data-accion="ed-limpiar">Limpiar</button>
+          <button class="tb-btn tb-btn--oro" data-accion="ed-guardar">Guardar ficha</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="js/board.js"></script>
 </body>

@@ -65,6 +65,29 @@ export const FORMAS = {
     return { a, b: null, solo: true, nombre: "Triángulo", glosa: "½ cuadrado (√2)" };
   },
 
+  // Ficha dibujada por el usuario en el editor: matriz 12×12 (como un textil).
+  custom({ cells = [], solo = true } = {}) {
+    const G = 12, g = U / G;
+    let a = "";
+    for (let y = 0; y < G; y++) {
+      let x = 0;
+      while (x < G) {
+        if (cells[y * G + x]) {
+          let w = 1;
+          while (x + w < G && cells[y * G + x + w]) w++;
+          a += `M${round(x * g)} ${round(y * g)}h${round(w * g)}v${round(g)}h${round(-w * g)}Z`;
+          x += w;
+        } else x++;
+      }
+    }
+    return {
+      a: a || null,
+      b: solo ? null : polyD([[0, 0], [U, 0], [U, U], [0, U]]),
+      solo,
+      nombre: "Personal", glosa: "Ficha propia",
+    };
+  },
+
   escalonado({ pasos = 5 } = {}) {
     // Módulo Chankay: diagonal escalonada de N pasos.
     const stair = staircasePoints(pasos);
