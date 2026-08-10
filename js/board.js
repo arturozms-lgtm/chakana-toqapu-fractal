@@ -21,13 +21,30 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const lienzo = $("#board");
 
 const BASE = 56;                      // px de la Unidad (k = 0)
-// Escalera proporcional andina: 1 · √2 · 2 · 2√2 · 3 · √10.
-// √10 (3.1623) es el Pi andino que rectifica y cierra el ciclo: esa medida
-// se vuelve la nueva Unidad, de modo que la escalera es fractal.
-const ESCALERA = [1, Math.SQRT2, 2, 2 * Math.SQRT2, 3, Math.sqrt(10)];
+
+/* Escalera proporcional andina — lógica trivalente e incluyente.
+ * Tronco común 1 · √2 · 2 · 2√2 y luego AMBAS ramas a la vez:
+ *   · binaria       → 4 (y seguiría 4√2 …)
+ *   · rectificadora → 3 · √10   (√10 = Pi andino, cierra el ciclo)
+ * Se listan en orden de magnitud para que el control sea legible.
+ */
+const PI_ANDINO = Math.sqrt(10);
+const ESCALERA = [1, Math.SQRT2, 2, 2 * Math.SQRT2, 3, PI_ANDINO, 4];
 const KMAX = ESCALERA.length - 1;
-const K_LABELS = ["1", "√2", "2", "2√2", "3", "√10"];
+const K_LABELS = ["1", "√2", "2", "2√2", "3", "√10", "4"];
+const K_RAMA = ["", "", "", "", "pi", "pi", ""];   // marca la rama rectificadora
 const mult = k => ESCALERA[Math.max(0, Math.min(KMAX, k))];
+
+/* Ciclos: √10 se vuelve la nueva Unidad, así que un ciclo entero multiplica
+ * (o divide) toda la escalera por el Pi andino. De ahí el carácter fractal. */
+const CICLOS = [
+  { v: -1, l: "÷√10" },
+  { v: 0, l: "1" },
+  { v: 1, l: "×√10" },
+  { v: 2, l: "×10" },
+];
+const CICLO_MIN = -1, CICLO_MAX = 2;
+const cicloMult = c => PI_ANDINO ** (c || 0);
 const MALLAS = [{ v: 56, l: "1" }, { v: 28, l: "½" }, { v: 14, l: "¼" }];
 const GUIAS = [
   { v: "ninguna", l: "Sin guías" },
@@ -39,7 +56,7 @@ const GUIAS = [
 
 let seq = 1;
 const state = {
-  gama: "fuego", dual: "claro-oscuro", k: 2,
+  gama: "fuego", dual: "claro-oscuro", k: 2, ciclo: 0,
   forma: "medio", opts: {},
   rot: 0, flip: false,
   modo: "colocar",                    // colocar | seleccionar
@@ -50,7 +67,7 @@ const state = {
 
 const paso = () => (state.iman ? Math.max(7, state.malla / 2) : 1);
 const snap = v => Math.round(v / paso()) * paso();
-const sizeOf = p => BASE * mult(p.k);
+const sizeOf = p => BASE * mult(p.k) * cicloMult(p.c);
 const colores = () => dualidad(state.dual, state.gama);
 const centro = () => [lienzo.clientWidth / 2, lienzo.clientHeight / 2];
 const seleccionadas = () => state.piezas.filter(p => state.sel.has(p.id));
@@ -159,7 +176,7 @@ function nueva(forma, opts = {}, extra = {}) {
   return {
     id: seq++, forma, opts: clone(opts),
     colorA: a, colorB: b,
-    x: snap(cx), y: snap(cy), k: state.k,
+    x: snap(cx), y: snap(cy), k: state.k, c: state.ciclo,
     rot: state.rot, flip: state.flip, alterno: false,
     ...extra,
   };
@@ -259,6 +276,17 @@ const acts = {
   },
   crecer()   { captura(); seleccionadas().forEach(p => p.k = Math.min(KMAX, p.k + 1)); },
   reducir()  { captura(); seleccionadas().forEach(p => p.k = Math.max(0, p.k - 1)); },
+  // Un ciclo entero: la escalera se re-escala por el Pi andino (√10).
+  cicloSube() {
+    captura();
+    seleccionadas().forEach(p => p.c = Math.min(CICLO_MAX, (p.c || 0) + 1));
+    aviso("Ciclo ↑ — nueva Unidad ×√10");
+  },
+  cicloBaja() {
+    captura();
+    seleccionadas().forEach(p => p.c = Math.max(CICLO_MIN, (p.c || 0) - 1));
+    aviso("Ciclo ↓ — Unidad ÷√10");
+  },
   frente()   { captura(); const s = seleccionadas(); state.piezas = state.piezas.filter(p => !state.sel.has(p.id)).concat(s); },
   fondo()    { captura(); const s = seleccionadas(); state.piezas = state.piezas.filter(p => !state.sel.has(p.id)); state.piezas.unshift(...s); },
   duplicar() {
@@ -603,7 +631,11 @@ function renderPanel() {
     .map(([id, l]) => `<button class="chip${id === state.dual ? " is-active" : ""}" data-dual="${id}">${l}</button>`).join("");
 
   $("#chips-k").innerHTML = K_LABELS.map((l, i) =>
-    `<button class="chip chip--k${i === state.k ? " is-active" : ""}" data-k="${i}">${l}</button>`).join("");
+    `<button class="chip chip--k${K_RAMA[i] ? " chip--pi" : ""}${i === state.k ? " is-active" : ""}"
+      data-k="${i}" title="${K_RAMA[i] ? "Rama rectificadora" : "Rama binaria"}">${l}</button>`).join("");
+
+  $("#chips-ciclo").innerHTML = CICLOS.map(c =>
+    `<button class="chip chip--k${c.v === state.ciclo ? " is-active" : ""}" data-ciclo="${c.v}">${c.l}</button>`).join("");
 
   $("#chips-malla").innerHTML = MALLAS.map(m =>
     `<button class="chip chip--k${m.v === state.malla ? " is-active" : ""}" data-malla="${m.v}">${m.l}</button>`).join("") +
@@ -663,6 +695,7 @@ document.addEventListener("click", e => {
   if (t.dataset.gama)  { state.gama = t.dataset.gama; repanel = true; }
   if (t.dataset.dual)  { state.dual = t.dataset.dual; repanel = true; }
   if (t.dataset.k !== undefined) { state.k = +t.dataset.k; repanel = true; }
+  if (t.dataset.ciclo !== undefined) { state.ciclo = +t.dataset.ciclo; repanel = true; }
   if (t.dataset.malla !== undefined) { state.malla = +t.dataset.malla; repanel = true; repinta = true; }
   if (t.dataset.guia)  { state.guias = t.dataset.guia; repanel = true; repinta = true; }
   if (t.dataset.toggle === "iman") { state.iman = !state.iman; repanel = true; }

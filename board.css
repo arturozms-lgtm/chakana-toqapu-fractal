@@ -122,6 +122,23 @@
 }
 .chip-sw i { display: block; }
 .chip--k { min-width: 42px; justify-content: center; font-family: "Fredoka", sans-serif; }
+.chip--pi { border-color: #e3b23c4d; color: var(--oro); }
+.chip--pi.is-active { background: #e3b23c2e; }
+.nota-rama {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 0 0;
+  font-size: .68rem;
+  color: var(--crema-tenue);
+}
+.nota-rama i {
+  width: 11px; height: 11px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  border: 1.5px solid var(--oro);
+}
+.acc-ciclo { border-color: #e3b23c4d !important; color: var(--oro); }
 
 .tray { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .tray-item {

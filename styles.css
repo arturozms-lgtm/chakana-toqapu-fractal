@@ -124,13 +124,54 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 24px 40px; }
 .prop-arrow { align-self: center; color: var(--linea); font-size: 1.4rem; padding-bottom: 26px; }
 .prop--cierre .prop-sq { box-shadow: 0 0 0 3px #e3b23c55, var(--sombra); }
 .prop--cierre .prop-n { color: #fff; }
+
+/* tronco común + bifurcación en dos ramas (lógica incluyente) */
+.proporciones { display: block; }
+.prop-tronco, .rama-pasos {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.prop-bifurca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 14px;
+  font-size: .74rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--crema-tenue);
+}
+.prop-bifurca::before,
+.prop-bifurca::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--linea), transparent);
+}
+.prop-ramas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.rama {
+  padding: 16px 18px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: #ffffff05;
+}
+.rama--cierre { border-color: #e3b23c66; background: #e3b23c0d; }
+.rama-tit { margin-bottom: 14px; }
+.rama-tit strong { display: block; font-family: "Fredoka", sans-serif; font-size: 1rem; }
+.rama--cierre .rama-tit strong { color: var(--oro); }
+.rama-tit span { font-size: .78rem; color: var(--crema-tenue); }
 .prop-cicla {
-  flex: 1 0 100%;
   line-height: 1.7;
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px dashed var(--linea);
-  font-size: .84rem;
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed #e3b23c44;
+  font-size: .82rem;
   color: var(--oro);
 }
 .prop-cicla span { color: var(--crema-tenue); }
