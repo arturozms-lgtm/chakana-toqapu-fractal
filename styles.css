@@ -122,6 +122,18 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 24px 40px; }
 .prop-n { font-family: "Fredoka"; font-size: 1.25rem; color: var(--oro); font-weight: 600; }
 .prop-g { font-size: .72rem; color: var(--crema-tenue); }
 .prop-arrow { align-self: center; color: var(--linea); font-size: 1.4rem; padding-bottom: 26px; }
+.prop--cierre .prop-sq { box-shadow: 0 0 0 3px #e3b23c55, var(--sombra); }
+.prop--cierre .prop-n { color: #fff; }
+.prop-cicla {
+  flex: 1 0 100%;
+  line-height: 1.7;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--linea);
+  font-size: .84rem;
+  color: var(--oro);
+}
+.prop-cicla span { color: var(--crema-tenue); }
 
 /* ---------- Selector de gama ---------- */
 .gama-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }

@@ -3,27 +3,34 @@ import { tileSVG, superModuloSVG } from "./tiles.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 
-/* ---------- 1. La escalera proporcional andina (1, √2, 2, 2√2 ...) ------- */
+/* ---------- 1. La escalera proporcional andina --------------------------
+ * 1 · √2 · 2 · 2√2 · 3 · √10
+ * El ciclo cierra en √10 (3.1623), el Pi andino que rectifica: esa medida
+ * se vuelve la nueva Unidad y la escalera recomienza a otra escala (fractal).
+ */
+export const ESCALERA = [1, Math.SQRT2, 2, 2 * Math.SQRT2, 3, Math.sqrt(10)];
+
 function renderProporciones() {
   const cont = $("#proporciones");
   const pasos = [
-    { n: "1", v: 1, glosa: "Unidad — el cuadrado" },
-    { n: "√2", v: Math.SQRT2, glosa: "1.4142 — la diagonal" },
-    { n: "2", v: 2, glosa: "el cuadrado crecido" },
-    { n: "2√2", v: 2 * Math.SQRT2, glosa: "2.8284 — nueva diagonal" },
-    { n: "4", v: 4, glosa: "y así, en espiral" },
+    { n: "1", glosa: "Unidad — el cuadrado" },
+    { n: "√2", glosa: "1.4142 — la diagonal" },
+    { n: "2", glosa: "el cuadrado crecido" },
+    { n: "2√2", glosa: "2.8284 — nueva diagonal" },
+    { n: "3", glosa: "el tercer paso" },
+    { n: "√10", glosa: "3.1623 — Pi andino", cierre: true },
   ];
-  const maxV = pasos[pasos.length - 1].v;
+  const maxV = ESCALERA[ESCALERA.length - 1];
   cont.innerHTML = pasos.map((p, i) => {
-    const lado = 26 + (p.v / maxV) * 96;
-    const gama = GAMA_LIST[i % GAMA_LIST.length];
-    const col = GAMAS[gama].valores[2];
-    return `<div class="prop">
+    const lado = 24 + (ESCALERA[i] / maxV) * 92;
+    const col = p.cierre ? "#E3B23C" : GAMAS[GAMA_LIST[i % GAMA_LIST.length]].valores[2];
+    return `<div class="prop${p.cierre ? " prop--cierre" : ""}">
       <div class="prop-sq" style="width:${lado}px;height:${lado}px;background:${col}"></div>
       <div class="prop-n">${p.n}</div>
       <div class="prop-g">${p.glosa}</div>
     </div>`;
-  }).join('<div class="prop-arrow">→</div>');
+  }).join('<div class="prop-arrow">→</div>') +
+  `<div class="prop-cicla">↺ <strong>√10 se vuelve la nueva Unidad</strong> <span>y la escalera recomienza a otra escala</span></div>`;
 }
 
 /* ---------- 2. Las unidades (formas base) por gama ----------------------- */

@@ -21,8 +21,13 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const lienzo = $("#board");
 
 const BASE = 56;                      // px de la Unidad (k = 0)
-const KMAX = 5;
-const K_LABELS = ["1", "√2", "2", "2√2", "4", "4√2"];
+// Escalera proporcional andina: 1 · √2 · 2 · 2√2 · 3 · √10.
+// √10 (3.1623) es el Pi andino que rectifica y cierra el ciclo: esa medida
+// se vuelve la nueva Unidad, de modo que la escalera es fractal.
+const ESCALERA = [1, Math.SQRT2, 2, 2 * Math.SQRT2, 3, Math.sqrt(10)];
+const KMAX = ESCALERA.length - 1;
+const K_LABELS = ["1", "√2", "2", "2√2", "3", "√10"];
+const mult = k => ESCALERA[Math.max(0, Math.min(KMAX, k))];
 const MALLAS = [{ v: 56, l: "1" }, { v: 28, l: "½" }, { v: 14, l: "¼" }];
 const GUIAS = [
   { v: "ninguna", l: "Sin guías" },
@@ -45,7 +50,7 @@ const state = {
 
 const paso = () => (state.iman ? Math.max(7, state.malla / 2) : 1);
 const snap = v => Math.round(v / paso()) * paso();
-const sizeOf = p => BASE * Math.SQRT2 ** p.k;
+const sizeOf = p => BASE * mult(p.k);
 const colores = () => dualidad(state.dual, state.gama);
 const centro = () => [lienzo.clientWidth / 2, lienzo.clientHeight / 2];
 const seleccionadas = () => state.piezas.filter(p => state.sel.has(p.id));
@@ -136,8 +141,8 @@ function pintaGuias() {
   }
   let circulos = "";
   if (state.guias === "anillos") {
-    for (let i = 1; i <= 6; i++) {
-      circulos += `<circle cx="${cx}" cy="${cy}" r="${BASE * Math.SQRT2 ** i / 2}" fill="none" stroke="#E3B23C" stroke-width="1" opacity=".22"/>`;
+    for (let i = 0; i <= KMAX; i++) {
+      circulos += `<circle cx="${cx}" cy="${cy}" r="${BASE * mult(i) / 2}" fill="none" stroke="#E3B23C" stroke-width="1" opacity="${i === KMAX ? ".42" : ".22"}"/>`;
     }
   }
   capa.innerHTML = (d || circulos)
@@ -428,7 +433,7 @@ const PATRONES = [
       const gam = ["agua", "tierra", "sol", "fuego"];
       for (let k = KMAX; k >= 0; k--) {
         const g = GAMAS[gam[k % gam.length]].valores;
-        out.push(...anilloRadial(4, BASE * Math.SQRT2 ** k * 0.42, cx, cy,
+        out.push(...anilloRadial(4, BASE * mult(k) * 0.42, cx, cy,
           k % 2 ? "medio" : "escalonado", k % 2 ? {} : { pasos: 5 }, k, [g[1], g[2]], k * 45));
       }
       return out;
